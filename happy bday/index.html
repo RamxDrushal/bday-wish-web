@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#170b1c" />
+  <title>Happy Birthday 🎀</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-stage="hero">
+
+  <!-- Background music (starts after her first tap) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="audio/bestie-bday_audio_happy-birthday.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Effects layers -->
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+  <div class="wipe" id="wipe" aria-hidden="true"></div>
+
+  <!-- Persistent controls -->
+  <div class="progress" id="progress" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <button class="soundToggle" id="soundToggle" type="button" aria-label="Turn music on" aria-pressed="false">
+    <svg class="icon-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9v6h4l5 4V5L8 9H4z" />
+      <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+    </svg>
+    <svg class="icon-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9v6h4l5 4V5L8 9H4z" />
+      <path d="M17 9.5l5 5M22 9.5l-5 5" />
+    </svg>
+  </button>
+
+  <main>
+    <!-- 1 · HERO -->
+    <section class="stage stage--hero is-active" id="stage-hero" data-stage-name="hero">
+      <div class="hero__photo">
+        <img id="heroImg" src="images/Mainphoto.jpg" alt="" />
+      </div>
+      <div class="hero__content">
+        <p class="hero__kicker">It's your day.</p>
+        <h1 class="hero__title">Happy birthday,<br /><span data-name>Sachi</span></h1>
+        <button class="btn btn--primary" id="startBtn" type="button">Start the celebration</button>
+      </div>
+    </section>
+
+    <!-- 2 · INTRO -->
+    <section class="stage" id="stage-intro" data-stage-name="intro">
+      <h2 class="display">I made something for you.</h2>
+      <p class="lede">It takes about a minute. Turn your sound on if you can.</p>
+      <div class="actions">
+        <button class="btn btn--primary" id="introNext" type="button">Open it</button>
+        <button class="btn btn--text" id="introBack" type="button">Back</button>
+      </div>
+    </section>
+
+    <!-- 3 · ARE YOU READY -->
+    <section class="stage" id="stage-ready" data-stage-name="ready">
+      <h2 class="display">Are you ready, <span data-name>Sachi</span>?</h2>
+      <div class="actions actions--stack">
+        <button class="btn btn--primary" id="yesBtn" type="button">Yes, I'm ready</button>
+        <button class="btn btn--ghost" id="noBtn" type="button">No</button>
+      </div>
+    </section>
+
+    <!-- 4 · CAKE -->
+    <section class="stage stage--cake" id="stage-cake" data-stage-name="cake">
+      <div class="cake" id="cake" role="img" aria-label="A birthday cake with three lit candles">
+        <div class="candles">
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+        </div>
+        <div class="tier tier--top"></div>
+        <div class="tier tier--mid"></div>
+        <div class="tier tier--base"></div>
+        <div class="plate"></div>
+      </div>
+
+      <h2 class="display display--sm" id="cakeTitle">Make a wish.</h2>
+      <p class="lede" id="cakeSub">Think of it. You don't have to tell anyone.</p>
+      <div class="actions">
+        <button class="btn btn--primary" id="blowBtn" type="button">Blow out the candles</button>
+      </div>
+    </section>
+
+    <!-- 5 · MEMORIES -->
+    <section class="stage stage--memories" id="stage-memories" data-stage-name="memories">
+      <h2 class="display display--sm">Little moments</h2>
+
+      <div class="carouselWrap">
+        <button class="arrow arrow--prev" id="memPrev" type="button" aria-label="Previous memory">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+
+        <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Memories"></div>
+
+        <button class="arrow arrow--next" id="memNext" type="button" aria-label="Next memory">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+
+      <p class="memCaption" id="memCaption" aria-live="polite"></p>
+      <p class="memCount" id="memCount"></p>
+
+      <div class="actions actions--row">
+        <button class="btn btn--primary" id="messageBtn" type="button">Read my message</button>
+        <button class="btn btn--ghost" id="videoBtn" type="button" hidden>Watch a video</button>
+      </div>
+      <button class="btn btn--text" id="restartBtn" type="button">Start over</button>
+      <p class="finalNote">You made every memory more beautiful.</p>
+    </section>
+  </main>
+
+  <!-- MESSAGE -->
+  <div class="modal" id="messageModal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+      <button class="close close--dark" id="closeMessage" type="button" aria-label="Close message">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <h3 class="sheet__title" id="letterTitle">Happy birthday!</h3>
+      <div class="letter" id="letter"></div>
+      <p class="sheet__sign" id="letterSign"></p>
+    </div>
+  </div>
+
+  <!-- PHOTO PREVIEW -->
+  <div class="modal modal--photo" id="photoModal" aria-hidden="true">
+    <button class="close" id="closePhoto" type="button" aria-label="Close photo">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <img id="photoFull" src="" alt="" />
+  </div>
+
+  <!-- VIDEO (optional: set CONFIG.video in script.js) -->
+  <div class="modal modal--video" id="videoModal" aria-hidden="true">
+    <button class="close" id="closeVideo" type="button" aria-label="Close video">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <video id="video" controls playsinline preload="metadata"></video>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
